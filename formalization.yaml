@@ -1,0 +1,330 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two bounds for Folkman numbers (Erdős Problem #531)"
+  description: >-
+    The Folkman number F(k) is the least N such that every 2-colouring of
+    {1, …, N} contains a set of k distinct positive integers whose nonempty
+    subset sums are all at most N and all of one colour. Erdős Problem #531
+    asks to estimate F(k). The known lower bounds are double exponential in
+    k, and the upper bounds stated in the literature are towers whose height
+    grows with k, the best of them A. D. Taylor's of 1981, of height 4k − 3.
+    Write tw_h(x) for a tower of h twos topped by x. This entry proves in
+    Lean: (1) the upper bound F(k) ≤ tw_3(200k²) = 2^2^2^(200k²) for every
+    k ≥ 2, a tower of height three, and (2) the lower bound
+    F(k) > (k!·(k − 1)!·2^(2^k) / (32·4^k))^(1/(k − 1)) for every k ≥ 10,
+    which is about (k²/(4e²))·2^(2^k/(k − 1)). Both are stated with Mathlib
+    notions only: for (1), every colouring of ℕ has such a set with total at
+    most the tower, and for (2), every N with N^(k − 1) at most the right
+    side has a colouring with no such set of total at most N. The two bounds
+    differ by one exponential, and whether F(k) is double exponential
+    remains open. Method of the upper bound: the scheme of T. Sanders, with
+    generators built level by level inside nested arithmetic progressions
+    and the density of each colour as a potential. A local inverse theorem
+    whose bias exponent is single exponential in the degree gives
+    tw_4(300k) (Tower4/ of the development). A reflection inequality
+    makes the number of restarts single exponential, and an alignment lemma
+    proves the moment inequality it needs, which gives height three. Method
+    of the lower bound: the random colouring of Balogh, Eberhard, Narayanan,
+    Treglown and Wagner (2017), a rank over F_2 of the relations between
+    subset sums that bounds the number of lost odd parts by 2^d − 1, a count
+    of the sets of each rank, and the asymmetric Lovász local lemma with
+    weights depending on the rank, proved in Lean for finite product
+    spaces. Novelty: as far as we found, the upper bound is new. Searches on
+    16, 18 and 19 December 2026 (arXiv, Semantic Scholar, OpenAlex, zbMATH,
+    MathOverflow, erdosproblems.com, GitHub repositories, issues and pull
+    requests, works citing the main papers, but not the erdosproblems.com
+    forum thread, the aiXiv site or Google Scholar) found no stated upper
+    bound of bounded height. Public Lean theorems of Dominic H with OpenAI
+    Codex (December 2026), stronger than what this proof uses, may also give
+    height three with some work and should be cited with it. The lower bound
+    is an incremental improvement on two public manuscripts, by Alex
+    Chengyu Li (November 2026) and Christ Xu (May 2026), whose ideas it
+    combines. No human expert has checked the proofs in words. This entry is
+    their Lean verification.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75", "05D40"]
+
+sources:
+  - title: "Two bounds for Folkman numbers (Erdős #531) in Lean 4"
+    id: "https://github.com/tunaovul/erdos531-folkman-bounds"
+    type: original-proof
+    location: "https://github.com/tunaovul/erdos531-folkman-bounds/tree/63afb96e6b03cb707c4c3990d0affbd6e0f1ccbb"
+    relationship: other
+    note: >-
+      The proofs in words (papers/: REPORT7 for tw_4(300k), 531C and 531D for
+      the step to height three, and the lower-bound paper), the referee
+      reports, the literature search and the Lean development that this
+      entry ports. The papers and the Lean proofs were written by GPT-6.3
+      Astra (OpenAI) on 18 and 19 December 2026. The referees were AI
+      models: Claude Fable 5.2 sessions that had not written the arguments
+      refereed 531C and 531D (accept with repairs, no error found, about 55
+      percent) and the lower-bound paper (accept, 93 percent), and a
+      separate GPT-6.3 Astra session audited 531C and 531D (accept, 95
+      percent). REPORT7 had referees from the Astra family only. No human
+      expert has checked the proofs in words.
+    author_endorsement: n/a
+  - title: "An improved lower bound for Folkman's theorem"
+    authors:
+      - "József Balogh"
+      - "Sean Eberhard"
+      - "Bhargav Narayanan"
+      - "Andrew Treglown"
+      - "Adam Zsolt Wagner"
+    type: paper
+    id: "https://arxiv.org/abs/1703.02473"
+    location: "Bull. Lond. Math. Soc. 49 (2017), 745–747"
+    relationship: background
+    note: >-
+      Proves F(k) ≥ 2^(2^(k−1)/k). The lower bound of this entry uses the same
+      random colouring: an independent fair bit X_q for each odd q, and the
+      colour X_q + j mod 2 for 2^j q. Read.
+    author_endorsement: not-contacted
+  - title: "A refined local lemma lower bound for Folkman's theorem"
+    authors:
+      - "Christ Xu"
+    type: manuscript
+    id: "https://github.com/Chr4st/Erdos-531-"
+    location: "https://github.com/Chr4st/Erdos-531-/blob/bfec578c947e8c6135b598a45ce2426b63396072/paper.tex (May 2026)"
+    relationship: background
+    note: >-
+      Public manuscript, not peer reviewed as far as we know. Proves, with
+      the symmetric local lemma, F(k) ≥ c·k²·2^(2^(k−1)/(k−1)) for large k,
+      with c > 0 not explicit, and proposes combining an asymmetric local
+      lemma with an inverse statement for sets with few odd parts. The lower
+      bound of this entry carries out that proposal and refines Xu's count
+      of sets through a fixed odd part. It should be credited with the
+      lower bound. Read.
+    author_endorsement: not-contacted
+  - title: "Dyadic Relation Rank and Lower Bounds for Finite-Sums Folkman Numbers"
+    authors:
+      - "Alex Chengyu Li"
+    type: manuscript
+    id: "https://github.com/crabsatellite/erdos-531-folkman-lower-bound"
+    location: "https://github.com/crabsatellite/erdos-531-folkman-lower-bound/releases/tag/v1.0.0 (28 November 2026)"
+    relationship: background
+    note: >-
+      Public manuscript, not peer reviewed as far as we know. Proves
+      F(k, r) > ⌊r^(2^k/(k+4) − 4k²)⌋ for k ≥ 14 and r ≥ 2 colours, with a
+      first moment and a real rank of the relations between subset sums. The
+      lower bound of this entry uses a binary version of this rank and
+      counts by a basis as Li does. It improves Li's exponent for two
+      colours only, by a second order term (the denominator k − 1 instead of
+      k + 4, and no loss of 4k²), and should be credited with Li's work.
+      Read.
+    author_endorsement: not-contacted
+  - title: "A double exponential bound for arithmetic progressions in dense sets"
+    authors:
+      - "Dominic H"
+    contributors:
+      - name: "OpenAI Codex"
+        role: "AI assistant named by the author"
+    type: "paper and Lean formalization"
+    id: "https://github.com/hdPotato34/van-der-waerden"
+    location: "https://github.com/hdPotato34/van-der-waerden/tree/v1.0.0 (commit cb453dc, 17 December 2026)"
+    relationship: other
+    note: >-
+      Proves in Lean a common approximation theorem and an inverse theorem
+      for uniformity norms that are stronger than what the upper bound of
+      this entry uses. It does not mention Folkman numbers. In our workspace
+      an additional argument of about two pages, written by GPT-6.3 Astra
+      and read once by an AI referee, derives from its common approximation
+      theorem an upper bound of height three with a smaller top entry. That
+      deduction is not written in their repository or in this one, and the
+      proofs of this entry do not use their results. Anyone citing the
+      height-three bound should cite this work with it.
+    author_endorsement: not-contacted
+  - title: "Bootstrapping partition regularity of linear systems"
+    authors:
+      - "Tom Sanders"
+    type: paper
+    id: "https://arxiv.org/abs/1904.07581"
+    location: "Proc. Edinb. Math. Soc. 63 (2020), 630–653"
+    relationship: background
+    note: >-
+      Proves bounds exp exp(r^O(1)) for r colours and any fixed partition
+      regular system, Folkman's included, without saying how the constant
+      depends on the system. The upper bound of this entry follows his
+      iteration. Tracking the dependence on k with Gowers' local inverse
+      theorem gives, by our own unrefereed estimate, a tower of height about
+      five.
+    author_endorsement: not-contacted
+  - title: "Bounds for the disjoint unions theorem"
+    authors:
+      - "Alan D. Taylor"
+    type: paper
+    id: "https://zbmath.org/?q=an:0468.05058"
+    location: "J. Combin. Theory Ser. A 30 (1981), 339–344"
+    relationship: background
+    note: >-
+      Corollary 3.4 gives the best upper bound for F(k) that we found stated
+      in the literature, a stack of 4k − 3 threes, a tower whose height grows
+      with k.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8743"
+    relationship: builds-on
+    note: >-
+      Open pull request by liuhua3251 adding Erdős Problem 531 to
+      formal-conjectures. The definitions SubsetSumsMonochromatic, Forces and
+      F of its file FormalConjectures/ErdosProblems/531.lean at head commit
+      f87a6256f9f9506ac851503c2c37daae326514de are copied verbatim into
+      Erdos531FolkmanBounds/Statement.lean and Proof.lean, in the namespace
+      Erdos531FolkmanBounds. Challenge.lean writes the body of Forces out in
+      plain Mathlib.
+  - id: "https://github.com/tunaovul/erdos531-folkman-bounds"
+    relationship: other
+    note: >-
+      The same proofs on Lean v4.33.1 and Mathlib v4.33.1, without the module
+      system, at commit 63afb96e6b03cb707c4c3990d0affbd6e0f1ccbb. This entry
+      is its port to Lean v4.35.0 and Mathlib v4.35.0. The changes are listed
+      in the last section of README.md: module headers, Mathlib lemmas
+      renamed for the versions with nonnegativity hypotheses, replacements
+      of deprecated lemmas and of one deprecated import, and imports that the
+      new Mathlib no longer provides transitively. The statements in
+      Challenge.lean are those of its Check.lean, under new names, with the
+      tower written with Nat.iterate.
+  - id: "https://github.com/tunaovul/erdos531-folkman-tower-lean"
+    relationship: other
+    note: >-
+      Our earlier Lean proof of the weaker bound F(k) ≤ tw_{2k−2}(2k+2), with
+      the same definitions. Its bound is superseded by this entry, and its
+      proof is not used here.
+
+status:
+  scope: >-
+    Formalizes, with Mathlib notions only: for every k ≥ 2, every colouring
+    χ : ℕ → Bool has a Finset ℕ of cardinality k with positive elements and
+    total at most (fun y => 2 ^ y)^[3] (200 * k ^ 2) = 2^2^2^(200k²), any two
+    nonempty subsets of which have sums of the same colour. For every k ≥ 10
+    and every N with N^(k − 1) ≤ k!·(k − 1)!·2^(2^k) / (32·(2^k)²) in ℝ, not
+    every colouring has such a set with total at most N. The development
+    also derives the two bounds in terms of F(k) = sInf {N | Forces k N}
+    (F_le and lt_F), which are not part of the challenge. Not formalized:
+    the comparisons with other bounds, the height-three deduction from the
+    theorems of Dominic H, the proof that the local lemma method of the
+    lower bound cannot go beyond (1 + o(1)) times the bound, the sections of
+    the papers that the two theorems do not use, and any statement for more
+    than two colours. The open question of Erdős Problem 531, whether F(k)
+    is double exponential, is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex CLI"
+      tool_setup: >-
+        Research harness for Erdős problems. GPT-6.3 Astra (OpenAI), run in a
+        sandbox through the Codex CLI, found the proofs and wrote the papers
+        for the upper bound on 18 December 2026 and the paper for the lower
+        bound on 19 December 2026. It then wrote the Lean proofs, with
+        compiler feedback: about ten hours for Tower4/, about 80 minutes for
+        Tower3/ and about 20 minutes for Lower/. A separate Astra session
+        audited 531C and 531D, and REPORT7 was refereed by Astra sessions
+        only.
+      cost:
+        wall_time: "about 12 hours for the Lean proofs, papers not tracked separately"
+        spend_usd: "subscription-based, not tracked per run"
+        hardware: "local machine, model served remotely"
+      prompting_notes: >-
+        The Lean statements were fixed and approved before proving. The Lean
+        proofs were written from the papers.
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Same harness. Claude Fable 5.2 sessions that had not written the
+        arguments refereed 531C and 531D and the lower-bound paper before any
+        Lean proof existed. Claude Opus 5.5 drafted the two Lean statements,
+        which the human maintainer approved before they were proved, rebuilt
+        the Lean proofs from source and checked their axioms, ran the
+        literature searches for the upper bound, and prepared the source
+        repository. A Claude Opus 5.5 agent ported the development to this
+        Palomar layout (Lean v4.35.0, Mathlib v4.35.0, module system,
+        Mathlib-only Challenge) and wrote the documentation.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based, not tracked per run"
+  notes: >-
+    No human wrote the mathematics or the Lean proofs. The human maintainer
+    chose the direction, approved the Lean statements before proving and
+    decided on publication. GPT-6.3 Astra found the proofs and wrote the
+    Lean, AI models of another family (Claude) refereed the papers, checked,
+    rebuilt and packaged the result, and the Lean kernel checked the proofs.
+
+fidelity:
+  divergences: >-
+    None known. The theorems are the statements of Check.lean of the source
+    repository: Forces k N of formal-conjectures PR #8743, written out, with
+    N = (fun y => 2 ^ y)^[3] (200 * k ^ 2) for the upper bound and its
+    negation for the lower bound. The least number F(k) is not used in the
+    challenge, because sInf of an empty set of natural numbers is 0, so
+    F(k) ≤ X alone would hold trivially if no N worked. The colouring is of
+    all of ℕ, but only the colours of 1, …, N matter, because every nonempty
+    subset sum is positive and at most the total. ¬ ∀ χ, ∃ A, … says exactly
+    that some colouring has no such set. k − 1 is natural subtraction,
+    harmless for k ≥ 10, and (2 ^ k) ^ 2 is 4^k. The cases k = 0, 1 of the
+    upper bound and k < 10 of the lower bound are excluded.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the proofs in words, the formal statements or the
+    novelty claims. Correctness of the Lean proofs rests on the Lean kernel
+    and the independent kernels run by Comparator. The papers were refereed
+    by AI models only: Claude Fable 5.2 for 531C, 531D and the lower-bound
+    paper, a model family other than that of the author, GPT-6.3 Astra, and
+    an Astra session for 531C and 531D and for REPORT7. The reports are in
+    the source repository.
+
+alignment:
+  namespace: "Erdos531"
+  statements:
+    - source: "Theorem 1 of the source README: F(k) ≤ tw_3(200k²) for k ≥ 2 (papers 531C and 531D, on REPORT7)"
+      lean: "Erdos531.folkman_upper_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        ∀ k : ℕ, 2 ≤ k → ∀ χ : ℕ → Bool, ∃ A : Finset ℕ, A.card = k ∧
+        (∀ a ∈ A, 0 < a) ∧ ∑ a ∈ A, a ≤ (fun y => 2 ^ y)^[3] (200 * k ^ 2) ∧
+        ∀ S ⊆ A, ∀ T ⊆ A, S.Nonempty → T.Nonempty →
+        χ (∑ a ∈ S, a) = χ (∑ a ∈ T, a). Proved by
+        Erdos531FolkmanBounds.upper_bound.
+    - source: "Theorem 2 of the source README: F(k) > (k!·(k − 1)!·2^(2^k) / (32·4^k))^(1/(k − 1)) for k ≥ 10 (the lower-bound paper)"
+      lean: "Erdos531.folkman_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        ∀ k : ℕ, 10 ≤ k → ∀ N : ℕ, (N : ℝ) ^ (k − 1) ≤
+        (k.factorial * (k − 1).factorial : ℝ) * 2 ^ (2 ^ k) / (32 * (2 ^ k) ^ 2) →
+        ¬ ∀ χ : ℕ → Bool, ∃ A : Finset ℕ, A.card = k ∧ (∀ a ∈ A, 0 < a) ∧
+        ∑ a ∈ A, a ≤ N ∧ ∀ S ⊆ A, ∀ T ⊆ A, S.Nonempty → T.Nonempty →
+        χ (∑ a ∈ S, a) = χ (∑ a ∈ T, a). Proved by
+        Erdos531FolkmanBounds.lower_bound.
+
+acknowledgements: >-
+  Mathlib. Dominic H with OpenAI Codex, whose theorems may give height three
+  with work. Alex Chengyu Li and Christ Xu, for the two manuscripts that the
+  lower bound refines, and J. Balogh, S. Eberhard, B. Narayanan, A. Treglown
+  and A. Z. Wagner, for the colouring. T. Sanders, for the iteration that the
+  upper bound follows, and W. T. Gowers, for the Fourier analytic method
+  behind the local inverse theorem. A. D. Taylor, for the upper bound of
+  1981. liuhua3251, for the definitions of formal-conjectures pull request
+  #8743, and google-deepmind/formal-conjectures.

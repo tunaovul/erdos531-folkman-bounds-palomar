@@ -24,7 +24,10 @@ with `x` on top: `tw_0(x) = x` and `tw_{h+1}(x) = 2 ^ tw_h(x)`. In Lean this is
   `2 ^ 2 ^ 2 ^ x`.
 * A set of `k` distinct positive integers is a `Finset ℕ` of cardinality `k` with positive
   elements. "All nonempty subset sums have the same colour" is written as: any two nonempty
-  subsets `S` and `T` of `A` have sums of the same colour.
+  subsets `S` and `T` of `A` have sums of the same colour. In both statements the proposition
+  `∀ χ : ℕ → Bool, ∃ A : Finset ℕ, …` is the definition `Forces k N` of formal-conjectures pull
+  request #8743 (by liuhua3251, head commit f87a6256) written out, with `N` the tower in the
+  upper bound.
 * The colouring `χ : ℕ → Bool` is of all of ℕ, but only the colours of `1, …, N` matter, because
   every nonempty subset sum is positive and at most the total.
 * The lower bound is stated as `¬ ∀ χ, ∃ A, …`, which says exactly that some colouring has no such
