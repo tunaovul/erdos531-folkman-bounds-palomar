@@ -236,7 +236,7 @@ automation:
         only.
       cost:
         wall_time: "about 12 hours for the Lean proofs, papers not tracked separately"
-        spend_usd: "subscription-based, not tracked per run"
+        spend_usd: "not tracked"
         hardware: "local machine, model served remotely"
       prompting_notes: >-
         The Lean statements were fixed and approved before proving. The Lean
@@ -259,7 +259,7 @@ automation:
         spend_usd: "subscription-based (Claude Max), not tracked per run"
         hardware: "local machine"
       prompting_notes: "n/a"
-  spend_usd: "subscription-based, not tracked per run"
+  spend_usd: "not tracked (the Claude part is subscription-based)"
   notes: >-
     No human wrote the mathematics or the Lean proofs. The human maintainer
     chose the direction, approved the Lean statements before proving and
