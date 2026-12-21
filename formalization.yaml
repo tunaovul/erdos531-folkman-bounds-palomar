@@ -101,7 +101,7 @@ sources:
     type: manuscript
     id: "https://github.com/Chr4st/Erdos-531-"
     location: "https://github.com/Chr4st/Erdos-531-/blob/bfec578c947e8c6135b598a45ce2426b63396072/paper.tex (May 2026)"
-    relationship: background
+    relationship: adapts
     note: >-
       Public manuscript, not peer reviewed as far as we know. Proves, with
       the symmetric local lemma, F(k) ≥ c·k²·2^(2^(k−1)/(k−1)) for large k,
@@ -117,7 +117,7 @@ sources:
     type: manuscript
     id: "https://github.com/crabsatellite/erdos-531-folkman-lower-bound"
     location: "https://github.com/crabsatellite/erdos-531-folkman-lower-bound/releases/tag/v1.0.0 (28 November 2026)"
-    relationship: background
+    relationship: adapts
     note: >-
       Public manuscript, not peer reviewed as far as we know. Proves
       F(k, r) > ⌊r^(2^k/(k+4) − 4k²)⌋ for k ≥ 14 and r ≥ 2 colours, with a
@@ -153,7 +153,7 @@ sources:
     type: paper
     id: "https://arxiv.org/abs/1904.07581"
     location: "Proc. Edinb. Math. Soc. 63 (2020), 630–653"
-    relationship: background
+    relationship: adapts
     note: >-
       Proves bounds exp exp(r^O(1)) for r colours and any fixed partition
       regular system, Folkman's included, without saying how the constant
