@@ -19,7 +19,7 @@ F(k) \le \mathrm{tw}_3(200k^2) = 2^{2^{2^{200k^2}}} \quad (k \ge 2) \qquad\text{
 The lower bound is about $`\frac{k^2}{4e^2} 2^{2^k/(k-1)}`$, so the two bounds differ by one
 exponential. Whether $F(k)$ is double exponential, the question behind the problem, remains open.
 As far as we found, the upper bound is new. Public theorems of Dominic H with OpenAI Codex, from
-December 2026, may also give height three with some work, and should be cited with it. The lower
+December 2026, may also give height three with some work. That route is not worked out here. The lower
 bound is an incremental improvement on two recent public manuscripts, by Alex Chengyu Li and by
 Christ Xu, whose ideas it combines. **No human expert has checked the proofs in words.** The proofs
 in words, the referee reports and the literature search are in
@@ -108,10 +108,9 @@ here is for two colours. These comparisons are by hand, not in Lean.
   [hdPotato34/van-der-waerden](https://github.com/hdPotato34/van-der-waerden) (tag v1.0.0, commit
   `cb453dc`, 17 December 2026) proves in Lean a common approximation theorem and an inverse theorem
   for uniformity norms that are stronger than what our proof uses. It does not mention Folkman
-  numbers. By an additional argument of about two pages, written by GPT-6.3 Astra and read once by
-  an AI referee, its common approximation theorem gives height three with a smaller top entry. That
-  deduction is not written in their repository or in this one, and the proofs here do not use
-  their results. Anyone citing the height-three bound should cite their work with it.
+  numbers. With a further argument its common approximation theorem may also give height three. This
+  is a possible route only. It is not worked out in their repository or in this one, and the proofs
+  here do not use their results.
 - **The lower bound is an incremental improvement.** It refines Alex Chengyu Li, *Dyadic Relation
   Rank and Lower Bounds for Finite-Sums Folkman Numbers* (November 2026), and Christ Xu, *A refined
   local lemma lower bound for Folkman's theorem* (May 2026), which should be credited with it. It

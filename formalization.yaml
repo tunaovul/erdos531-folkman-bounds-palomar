@@ -16,8 +16,9 @@ project:
     F(k) > (k!·(k − 1)!·2^(2^k) / (32·4^k))^(1/(k − 1)) for every k ≥ 10,
     which is about (k²/(4e²))·2^(2^k/(k − 1)). Both are stated with Mathlib
     notions only: for (1), every colouring of ℕ has such a set with total at
-    most the tower, and for (2), every N with N^(k − 1) at most the right
-    side has a colouring with no such set of total at most N. The two bounds
+    most the tower, and for (2), every N with
+    N^(k − 1) ≤ k!·(k − 1)!·2^(2^k) / (32·4^k), the expression under the
+    root, has a colouring with no such set of total at most N. The two bounds
     differ by one exponential, and whether F(k) is double exponential
     remains open. Method of the upper bound: the scheme of T. Sanders, with
     generators built level by level inside nested arithmetic progressions
@@ -38,7 +39,7 @@ project:
     forum thread, the aiXiv site or Google Scholar) found no stated upper
     bound of bounded height. Public Lean theorems of Dominic H with OpenAI
     Codex (December 2026), stronger than what this proof uses, may also give
-    height three with some work and should be cited with it. The lower bound
+    height three with some work. That route is not worked out here. The lower bound
     is an incremental improvement on two public manuscripts, by Alex
     Chengyu Li (November 2026) and Christ Xu (May 2026), whose ideas it
     combines. No human expert has checked the proofs in words. This entry is
@@ -55,12 +56,18 @@ classification:
 
 sources:
   - title: "Two bounds for Folkman numbers (Erdős #531) in Lean 4"
+    authors:
+      - "Tuna Ovul"
+    contributors:
+      - name: "GPT-6.3 Astra (OpenAI)"
+        role: "AI system that found the proofs and wrote the papers and the Lean development"
     id: "https://github.com/tunaovul/erdos531-folkman-bounds"
-    type: original-proof
+    type: manuscript
     location: "https://github.com/tunaovul/erdos531-folkman-bounds/tree/63afb96e6b03cb707c4c3990d0affbd6e0f1ccbb"
-    relationship: other
+    relationship: formalizes
     note: >-
-      The proofs in words (papers/: REPORT7 for tw_4(300k), 531C and 531D for
+      The earlier public repository in which both bounds and their Lean
+      proofs first appeared. It has the proofs in words (papers/: REPORT7 for tw_4(300k), 531C and 531D for
       the step to height three, and the lower-bound paper), the referee
       reports, the literature search and the Lean development that this
       entry ports. The papers and the Lean proofs were written by GPT-6.3
@@ -71,7 +78,7 @@ sources:
       separate GPT-6.3 Astra session audited 531C and 531D (accept, 95
       percent). REPORT7 had referees from the Astra family only. No human
       expert has checked the proofs in words.
-    author_endorsement: n/a
+    author_endorsement: participated
   - title: "An improved lower bound for Folkman's theorem"
     authors:
       - "József Balogh"
@@ -134,13 +141,11 @@ sources:
     note: >-
       Proves in Lean a common approximation theorem and an inverse theorem
       for uniformity norms that are stronger than what the upper bound of
-      this entry uses. It does not mention Folkman numbers. In our workspace
-      an additional argument of about two pages, written by GPT-6.3 Astra
-      and read once by an AI referee, derives from its common approximation
-      theorem an upper bound of height three with a smaller top entry. That
-      deduction is not written in their repository or in this one, and the
-      proofs of this entry do not use their results. Anyone citing the
-      height-three bound should cite this work with it.
+      this entry uses. It does not mention Folkman numbers. With a further
+      argument its common approximation theorem may also give an upper bound
+      of height three. This is a possible route only. It is not worked out
+      in their repository or in this one, and the proofs of this entry do
+      not use their results.
     author_endorsement: not-contacted
   - title: "Bootstrapping partition regularity of linear systems"
     authors:
@@ -210,8 +215,8 @@ status:
     every colouring has such a set with total at most N. The development
     also derives the two bounds in terms of F(k) = sInf {N | Forces k N}
     (F_le and lt_F), which are not part of the challenge. Not formalized:
-    the comparisons with other bounds, the height-three deduction from the
-    theorems of Dominic H, the proof that the local lemma method of the
+    the comparisons with other bounds, the possible route to height three
+    through the theorems of Dominic H, the proof that the local lemma method of the
     lower bound cannot go beyond (1 + o(1)) times the bound, the sections of
     the papers that the two theorems do not use, and any statement for more
     than two colours. The open question of Erdős Problem 531, whether F(k)
