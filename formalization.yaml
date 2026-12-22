@@ -32,11 +32,15 @@ project:
     subset sums that bounds the number of lost odd parts by 2^d − 1, a count
     of the sets of each rank, and the asymmetric Lovász local lemma with
     weights depending on the rank, proved in Lean for finite product
-    spaces. Novelty: as far as we found, the upper bound is new. Searches on
+    spaces. We do not claim that the upper bound is new. That F(k) is at most
+    a tower of bounded height follows from Sanders' paper of 2020, although
+    the paper does not say so, and experts knew it. We have also been told
+    that stronger bounds are known, without a written source. This entry adds
+    an explicit bound with a complete Lean proof. Searches on
     16, 18 and 19 December 2026 (arXiv, Semantic Scholar, OpenAlex, zbMATH,
     MathOverflow, erdosproblems.com, GitHub repositories, issues and pull
     requests, works citing the main papers, but not the erdosproblems.com
-    forum thread, the aiXiv site or Google Scholar) found no stated upper
+    forum thread, the aiXiv site or Google Scholar) had found no stated upper
     bound of bounded height. Public Lean theorems of Dominic H with OpenAI
     Codex (December 2026), stronger than what this proof uses, may also give
     height three with some work. That route is not worked out here. The lower bound
@@ -160,7 +164,7 @@ sources:
       depends on the system. The upper bound of this entry follows his
       iteration. Tracking the dependence on k with Gowers' local inverse
       theorem gives, by our own unrefereed estimate, a tower of height about
-      five.
+      five. Experts knew that the paper gives a tower of bounded height.
     author_endorsement: not-contacted
   - title: "Bounds for the disjoint unions theorem"
     authors:

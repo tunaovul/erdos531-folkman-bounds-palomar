@@ -18,7 +18,10 @@ F(k) \le \mathrm{tw}_3(200k^2) = 2^{2^{2^{200k^2}}} \quad (k \ge 2) \qquad\text{
 
 The lower bound is about $`\frac{k^2}{4e^2} 2^{2^k/(k-1)}`$, so the two bounds differ by one
 exponential. Whether $F(k)$ is double exponential, the question behind the problem, remains open.
-As far as we found, the upper bound is new. Public theorems of Dominic H with OpenAI Codex, from
+We do not claim that the upper bound is new. That $F(k)$ is at most a tower of bounded height follows
+from T. Sanders' paper of 2020, although the paper does not say so, and experts knew it. We have
+also been told that stronger bounds are known, without a written source. This entry adds an
+explicit bound with a complete Lean proof. Public theorems of Dominic H with OpenAI Codex, from
 December 2026, may also give height three with some work. That route is not worked out here. The lower
 bound is an incremental improvement on two recent public manuscripts, by Alex Chengyu Li and by
 Christ Xu, whose ideas it combines. **No human expert has checked the proofs in words.** The proofs
@@ -99,9 +102,13 @@ here is for two colours. These comparisons are by hand, not in Lean.
 
 ## What is new, and what is not
 
-- **The upper bound is new as far as we found.** Searches on 16, 18 and 19 December 2026 (arXiv,
+- **We do not claim that the upper bound is new.** That $F(k)$ is at most a tower of bounded height
+  was known to experts before this work. It follows from Sanders' paper of 2020, where the height is
+  not stated. We have been told that stronger bounds are known too, and we have no written source for
+  them. The new part here is an explicit bound of height three with a complete Lean proof.
+  Searches on 16, 18 and 19 December 2026 (arXiv,
   Semantic Scholar, OpenAlex, zbMATH, MathOverflow, erdosproblems.com, GitHub repositories, issues
-  and pull requests, and works citing the main papers) found no stated upper bound of bounded
+  and pull requests, and works citing the main papers) had found no stated upper bound of bounded
   height for $F(k)$. Not read: the erdosproblems.com forum thread for #531, which refused
   automated access, the aiXiv site, and a logged-in GitHub code search.
 - **Dominic H with OpenAI Codex.** The repository
